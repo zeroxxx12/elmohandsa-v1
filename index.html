@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهندسة فى العلوم المتكاملة والفيزياء</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='10' fill='%2300D4AA'/><ellipse cx='50' cy='50' rx='40' ry='20' stroke='%2300D4AA' fill='none' stroke-width='3' transform='rotate(30 50 50)'/><ellipse cx='50' cy='50' rx='40' ry='20' stroke='%2300D4AA' fill='none' stroke-width='3' transform='rotate(90 50 50)'/><ellipse cx='50' cy='50' rx='40' ry='20' stroke='%2300D4AA' fill='none' stroke-width='3' transform='rotate(150 50 50)'/></svg>" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-atom"></i>
+            </div>
+            <h1 class="title">المهندسة فى العلوم المتكاملة والفيزياء</h1>
+           
+        </div>
+        
+        <div class="login-container" id="loginContainer">
+            <div class="tabs">
+                <div class="tab active" data-tab="student">طالب</div>
+                <div class="tab" data-tab="parent">ولي أمر</div>
+            </div>
+            
+            <!-- Student Login Form -->
+            <form class="form active" id="studentForm">
+                <div class="form-group">
+                    <label class="form-label">الاسم الأول</label>
+                    <input type="text" class="form-input" id="firstName" placeholder="الاسم الأول" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">الاسم الثاني</label>
+                    <input type="text" class="form-input" id="secondName" placeholder="الاسم الثاني" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">الاسم الثالث</label>
+                    <input type="text" class="form-input" id="thirdName" placeholder="الاسم الثالث" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">الاسم الأخير</label>
+                    <input type="text" class="form-input" id="lastName" placeholder="الاسم الأخير" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">رقم الواتساب</label>
+                    <input type="text" class="form-input" id="whatsappNumber" placeholder="رقم الواتساب" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">كود الطالب</label>
+                    <input type="text" class="form-input" id="studentCode" placeholder="أدخل كود الطالب" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">الصف الدراسي</label>
+                    <select class="form-input select-input" id="studentGrade" required>
+                        <option value="">اختر الصف الدراسي</option>
+                        <option value="first_secondary">الصف الأول الثانوي</option>
+                        <option value="second_secondary">الصف الثاني الثانوي</option>
+                        <option value="third_secondary">الصف الثالث الثانوي</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn" id="studentLoginBtn">تسجيل الدخول</button>
+            </form>
+            
+            <!-- Parent Login Form -->
+            <form class="form" id="parentForm">
+                <div class="form-group">
+                    <label class="form-label">كود الطالب</label>
+                    <input type="text" class="form-input" id="parentStudentCode" placeholder="أدخل كود الطالب الخاص بابنك" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">كود ولي الأمر</label>
+                    <input type="text" class="form-input" id="parentCode" placeholder="أدخل كود ولي الأمر" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">رقم الهاتف</label>
+                    <input type="text" class="form-input" id="parentPhone" placeholder="أدخل رقم الهاتف المسجل" required>
+                </div>
+                
+                <button type="submit" class="btn" id="parentLoginBtn">تسجيل الدخول</button>
+            </form>
+            
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>جاري تسجيل الدخول...</p>
+            </div>
+        </div>
+        
+        <!-- Dashboard (shown after login) -->
+        <div class="dashboard" id="dashboard">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">م</div>
+                    <div>
+                        <h2 id="userName"></h2>
+                        <p id="userRole">طالب</p>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
+            </div>
+            
+            <div class="role-badge" id="roleBadge"></div>
+            
+            <div class="sections" id="studentSections" style="display: none;">
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="section-title">الامتحانات</h3>
+                    <p class="section-desc">الامتحانات المتاحة لصفك الدراسي</p>
+                    <button class="section-btn" data-section="exams">عرض الامتحانات</button>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="section-title">الفيديوهات التعليمية</h3>
+                    <p class="section-desc">مشاهدة الفيديوهات - تحسب حضوراً</p>
+                    <button class="section-btn" data-section="videos">عرض الفيديوهات</button>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="section-title">الواجبات</h3>
+                    <p class="section-desc">الواجبات المطلوبة ورفع الحلول</p>
+                    <button class="section-btn" data-section="homework">عرض الواجبات</button>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="section-title">حلولي</h3>
+                    <p class="section-desc">الواجبات التي قمت بتسليمها</p>
+                    <button class="section-btn" data-section="mySubmissions">عرض حلولي</button>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="section-title">محادثة المعلم</h3>
+                    <p class="section-desc">التواصل مع المعلم</p>
+                    <button class="section-btn" data-section="chat">فتح المحادثة</button>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="section-title">الحضور والغياب</h3>
+                    <p class="section-desc">سجل حضورك من مشاهدة الفيديوهات</p>
+                    <button class="section-btn" data-section="attendance">عرض السجل</button>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="section-title">الدرجات</h3>
+                    <p class="section-desc">نتائج الامتحانات والدرجات</p>
+                    <button class="section-btn" data-section="grades">عرض الدرجات</button>
+                </div>
+            </div>
+            
+            <div class="sections" id="parentSections" style="display: none;">
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3 class="section-title">معلومات الطالب</h3>
+                    <p class="section-desc">معلومات ابنك الدراسية</p>
+                    <button class="section-btn" data-section="studentInfo">عرض المعلومات</button>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="section-title">حلول الواجبات</h3>
+                    <p class="section-desc">حلول الواجبات المقدمة من ابنك</p>
+                    <button class="section-btn" data-section="parentSubmissions">عرض الحلول</button>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="section-title">الحضور والغياب</h3>
+                    <p class="section-desc">سجل حضور ابنك من مشاهدة الفيديوهات</p>
+                    <button class="section-btn" data-section="attendance">عرض السجل</button>
+                </div>
+                
+                <div class="section-card">
+                    <div class="section-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="section-title">الدرجات</h3>
+                    <p class="section-desc">نتائج امتحانات ابنك</p>
+                    <button class="section-btn" data-section="grades">عرض الدرجات</button>
+                </div>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="content-area" id="contentArea" style="display: none;">
+                <h3 class="content-title" id="contentTitle">الامتحانات</h3>
+                <div id="contentData"></div>
+            </div>
+        </div>
+        
+        <!-- Exam Modal -->
+        <div class="exam-modal" id="examModal">
+            <div class="exam-modal-content">
+                <button class="close-modal" id="closeModal">&times;</button>
+                <h2 id="examModalTitle">امتحان</h2>
+                <div class="exam-timer" id="examTimer">
+                    <span><i class="fas fa-hourglass-half"></i> الوقت المتبقي:</span>
+                    <span class="timer-display" id="timerDisplay">--:--</span>
+                </div>
+                <div id="examQuestions"></div>
+                <button class="submit-exam-btn" id="submitExamBtn">تسليم الامتحان</button>
+            </div>
+        </div>
+        
+        <!-- Submission Modal -->
+        <div class="submission-modal" id="submissionModal">
+            <div class="submission-modal-content">
+                <button class="close-modal" id="closeSubmissionModal">&times;</button>
+                <h2 style="color: var(--primary-green); margin-bottom: 20px;" id="submissionModalTitle">تسليم الواجب</h2>
+                
+                <div id="submissionForm">
+                    <div class="form-group">
+                        <label class="form-label">الواجب</label>
+                        <input type="text" class="form-input" id="submissionHomeworkTitle" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">ملاحظات (اختياري)</label>
+                        <textarea class="form-textarea" id="submissionNotes" placeholder="أضف أي ملاحظات حول الحل"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">صورة الحل</label>
+                        <input type="file" class="form-input" id="submissionImage" accept="image/*">
+                        <small style="color: #9CA3AF;">ارفع صورة واضحة لحلك (JPG, PNG - الحد الأقصى 2MB)</small>
+                    </div>
+                    
+                    <div class="image-preview" id="submissionImagePreview" style="display: none;">
+                        <img id="previewSubmissionImage" class="image-preview" alt="معاينة الصورة">
+                        <button type="button" class="btn-small btn-danger" id="removeSubmissionImage">حذف الصورة</button>
+                    </div>
+                    
+                    <button class="btn" id="submitHomeworkBtn">تسليم الواجب</button>
+                </div>
+                
+                <div id="submissionDetails" style="display: none;">
+                    <div class="submission-card" id="submissionDetailsCard"></div>
+                    <div class="comments-section" id="submissionCommentsSection">
+                        <h3 style="color: var(--light-green); margin-bottom: 15px;">تعليقات المعلم</h3>
+                        <div id="submissionCommentsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat Modal -->
+        <div class="chat-modal" id="chatModal">
+            <div class="chat-modal-content">
+                <div class="chat-header">
+                    <div class="chat-teacher-avatar" id="chatTeacherAvatar">م</div>
+                    <div class="chat-teacher-info">
+                        <div class="chat-teacher-name" id="chatTeacherName">المعلم</div>
+                        <div class="chat-teacher-meta">محادثة خاصة</div>
+                    </div>
+                    <button class="close-modal" id="closeChatModal">&times;</button>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages"></div>
+                
+                <div class="chat-input-area">
+                    <input type="file" id="chatFileInput" class="chat-file-input" accept="image/*">
+                    <button class="chat-attach-btn" onclick="document.getElementById('chatFileInput').click()">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <input type="text" class="chat-input" id="chatMessageInput" placeholder="اكتب رسالتك...">
+                    <button class="chat-send-btn" id="sendChatBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Image Modal -->
+        <div class="image-modal" id="imageModal">
+            <button class="close-image-modal" id="closeImageModal">&times;</button>
+            <div class="image-modal-content">
+                <img id="modalImage" class="image-modal-img" src="" alt="صورة">
+            </div>
+            <div class="zoom-controls">
+                <button class="zoom-btn" id="zoomInBtn">+</button>
+                <button class="zoom-btn" id="zoomOutBtn">-</button>
+                <button class="zoom-btn" id="resetZoomBtn"><i class="fas fa-sync-alt"></i></button>
+            </div>
+        </div>
+        
+        <!-- Video Modal -->
+        <div class="video-modal" id="videoModal">
+            <div class="video-modal-content">
+                <button class="close-video-btn" id="closeVideoBtn">&times;</button>
+                <div class="video-player-container" id="videoPlayerContainer">
+                    <!-- Content will be injected dynamically -->
+                </div>
+                <div class="video-info-container" id="videoInfoContainer">
+                    <h3 class="video-info-title" id="videoModalTitle"></h3>
+                    <p class="video-info-desc" id="videoModalDesc"></p>
+                    <div class="video-meta">
+                        <span id="videoModalDate"></span>
+                        <span id="videoModalTeacher"></span>
+                        <span id="videoModalSubject"></span>
+                    </div>
+                    <div class="video-progress" id="videoProgressContainer" style="display: none;">
+                        <div class="video-progress-bar" id="videoProgressBar"></div>
+                    </div>
+                    <div class="video-watch-status" id="videoWatchStatus"></div>
+                    <div id="attendanceButtonContainer" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="index.js"></script>
+</body>
+</html>
